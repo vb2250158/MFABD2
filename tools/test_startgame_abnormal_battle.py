@@ -246,12 +246,6 @@ class AbnormalBattleStaticTests(unittest.TestCase):
                 ("Global_ToHomePage_Reset", "Global_BackPageHub_Once"),
             ),
             (
-                "Global_ToHomePage",
-                "on_error",
-                (),
-                ("PVP_PVPMes", "Global_ToSandBox_AllNot"),
-            ),
-            (
                 "Global_ToSandBox",
                 "on_error",
                 (),
@@ -266,6 +260,9 @@ class AbnormalBattleStaticTests(unittest.TestCase):
         )
 
         for label, nodes in self.stacks.items():
+            # Home checks the popup in its normal recovery chain. Adding the same
+            # JumpBack to on_error re-enters a recovery path already exhausted.
+            self.assertNotIn(CHECK_NODE, [strip_prefix(item) for item in nodes["Global_ToHomePage"]["on_error"]], label)
             for node_name, field_name, after, before in common_rules:
                 self._assert_mounted(nodes, node_name, field_name, after=after, before=before, stack_label=label)
 
