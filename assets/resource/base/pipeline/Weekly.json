@@ -4,8 +4,6 @@
         "next": [
             "Env_AgentLost_Stop",
             "[JumpBack]Ledger_Begin_Daily",
-            "[JumpBack]Weekly_Arcade_Hub",
-            "[JumpBack]Weekly_VisitCabin_Hub",
             "[JumpBack]Weekly_LastNight_Hub",
             "[JumpBack]Weekly_Flishing_Hub"
         ]
@@ -188,9 +186,9 @@
         "recognition": "TemplateMatch",
         "roi": [
             26,
-            573,
+            541,
             1248,
-            114
+            119
         ],
         "template": [
             "Pack_LastNight.png"
